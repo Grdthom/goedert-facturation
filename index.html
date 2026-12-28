@@ -37,13 +37,16 @@ h2{font-size:19px;font-weight:800;margin:32px 0 12px}
 .pick{display:grid;gap:10px;margin:0;padding:0;border:0}
 .box{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
 .box:has(input:checked){background:var(--on);border-color:var(--blue)}
-.box b{margin-left:auto;white-space:nowrap;font-weight:600;text-align:right}
-.box input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
-.box input:checked{background:var(--blue);border-color:var(--blue)}
-.box input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.px{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 5px;white-space:nowrap;cursor:default}
+.px small{flex:none;width:0;min-width:100%;text-align:right;font-size:13px;font-weight:500}
+.px input{width:76px;height:44px;padding:4px 8px;text-align:right;font-size:16px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.px input.mod{border-color:var(--link);border-width:2.5px;color:var(--link)}
+.box input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.box input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
+.box input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .sub{display:grid;gap:10px;margin-left:clamp(12px,3vw,32px)}
-.qty{display:flex;align-items:center;gap:8px 12px;padding:2px 14px 6px}
-.qty span{flex:1}.qty button{flex:none}
+.qty{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:2px 14px 6px}
+.qty>span:first-child{flex:1 1 100px}.qty .px{margin:0}.qty button{flex:none}
 .qty button{width:48px;padding:0;font-size:22px;line-height:1}
 .qty output{min-width:74px;text-align:center;font-weight:800}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
@@ -86,7 +89,7 @@ textarea{resize:vertical}
 #bar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;gap:14px;background:#161616;color:#fff;padding:8px 16px}
 #bar strong{font-size:20px;display:block;line-height:1.2}#bar button{margin-left:auto;background:#fff;color:#161616}
 .row{grid-template-columns:minmax(0,1fr) auto}.row .a{grid-column:1/-1}}
-@media(max-width:520px){.box b[data-t=quart]{white-space:normal;max-width:7.5em}.qty{padding-inline:4px;gap:6px}.qty span{font-size:15px}.qty output{min-width:64px}nav button{font-size:15px;white-space:nowrap}header img{height:60px}nav{margin:0;width:100%}nav button{padding:8px 10px;flex:1}.lib{grid-template-columns:minmax(0,1fr) 90px 44px}.lib label:first-child{grid-column:1/-1}.sheet .who{grid-template-columns:1fr}}
+@media(max-width:520px){.box{padding-inline:10px;gap:9px}.px input{width:66px}.qty{padding-inline:4px;gap:6px}.qty>span:first-child{font-size:15px;flex-basis:100%}.qty .px{margin-right:auto}.qty output{min-width:64px}nav button{font-size:15px;white-space:nowrap}header img{height:60px}nav{margin:0;width:100%}nav button{padding:8px 10px;flex:1}.lib{grid-template-columns:minmax(0,1fr) 90px 44px}.lib label:first-child{grid-column:1/-1}.sheet .who{grid-template-columns:1fr}}
 </style></head><body>
 <header><img src="logo.png" alt="Vidange Goedert, Sombreffe, 0476/95.82.64" width="100" height="76" style="width:auto">
 <nav aria-label="Pages"><button id="t-new" data-v="new">Facture</button><button id="t-list" data-v="list">Mes factures</button><button id="t-set" data-v="set">Réglages</button></nav></header>
@@ -95,20 +98,22 @@ textarea{resize:vertical}
 <section class="form">
 <h1 id="ttl">Nouvelle facture</h1>
 <fieldset class="pick" id="picks" aria-label="Prestation">
-<label class="box"><input type="checkbox" id="k-vidange" data-k="vidange">Vidange<b data-t="vidange"></b></label>
+<label class="box"><input type="checkbox" id="k-vidange" data-k="vidange">Vidange<span class="px"><input id="p-vidange" data-p="vidange" inputmode="decimal" autocomplete="off" aria-label="Prix : Vidange"> €</span></label>
 <div class="sub" id="subs">
-<label class="box"><input type="checkbox" id="o-deb" data-o="deb">Débouchage<b data-t="deb" data-pre="+ "></b></label>
+<label class="box"><input type="checkbox" id="o-deb" data-o="deb">Débouchage<span class="px">+ <input id="p-deb" data-p="deb" inputmode="decimal" autocomplete="off" aria-label="Prix : Débouchage"> €</span></label>
 <div class="qty" data-q="debH" data-if="deb"></div>
-<label class="box"><input type="checkbox" id="o-ouv" data-o="ouv">Ouverture difficile<b data-t="quart" data-pre="+ " data-suf=" / quart d’heure"></b></label>
+<label class="box"><input type="checkbox" id="o-ouv" data-o="ouv">Ouverture difficile<span class="px">+ <input id="p-quart" data-p="quart" inputmode="decimal" autocomplete="off" aria-label="Prix : Ouverture difficile, par quart d’heure"> €<small>/ quart d’heure</small></span></label>
 <div class="qty" data-q="ouvQ" data-if="ouv"></div>
-<label class="box"><input type="checkbox" id="o-cam" data-o="cam">Inspection caméra<b data-t="cam" data-pre="+ "></b></label>
+<label class="box"><input type="checkbox" id="o-cam" data-o="cam">Inspection caméra<span class="px">+ <input id="p-cam" data-p="cam" inputmode="decimal" autocomplete="off" aria-label="Prix : Inspection caméra"> €</span></label>
 </div>
-<label class="box"><input type="checkbox" id="k-debseul" data-k="debseul">Débouchage sans vidange<b data-t="debseul"></b></label>
+<label class="box"><input type="checkbox" id="k-debseul" data-k="debseul">Débouchage sans vidange<span class="px"><input id="p-debseul" data-p="debseul" inputmode="decimal" autocomplete="off" aria-label="Prix : Débouchage sans vidange"> €</span></label>
 <div class="qty" data-q="seulH" data-if="debseul"></div>
-<label class="box"><input type="checkbox" id="k-insp" data-k="insp">Inspection seule<b data-t="insp"></b></label>
-<label class="box"><input type="checkbox" id="k-hydro" data-k="hydro">Inspection + hydrocurage / pompage<b data-t="hydro"></b></label>
+<label class="box"><input type="checkbox" id="k-insp" data-k="insp">Inspection seule<span class="px"><input id="p-insp" data-p="insp" inputmode="decimal" autocomplete="off" aria-label="Prix : Inspection seule"> €</span></label>
+<label class="box"><input type="checkbox" id="k-hydro" data-k="hydro">Inspection + hydrocurage / pompage<span class="px"><input id="p-hydro" data-p="hydro" inputmode="decimal" autocomplete="off" aria-label="Prix : Inspection + hydrocurage / pompage"> €</span></label>
+<label class="box"><input type="checkbox" id="k-citerne" data-k="citerne">Nettoyage de citerne à eau de pluie<span class="px"><input id="p-citerne" data-p="citerne" inputmode="decimal" autocomplete="off" aria-label="Prix : Nettoyage de citerne à eau de pluie"> €</span></label>
 </fieldset>
-<p class="note">Prix hors TVA. Une seule des quatre prestations principales à la fois.</p>
+<p class="note">Prix hors TVA. Touchez un prix pour le changer sur cette facture seulement. Une seule prestation principale à la fois.</p>
+<div class="acts"><button id="unprix" hidden>Remettre les tarifs habituels</button><button id="gotar">Changer les tarifs habituels</button></div>
 <h2>Autre ligne</h2><div id="libs"></div><button id="addlib">Ajouter une ligne</button>
 <h2>Client</h2>
 <div class="g">
@@ -141,7 +146,7 @@ textarea{resize:vertical}
 <main id="list" class="page" hidden><h1>Mes factures</h1><p class="sum" id="sum"></p>
 <div class="tools"><label class="f">Rechercher<input id="q" type="search" placeholder="Nom, numéro, commune"></label><button id="csv">Exporter en CSV</button></div><div id="rows"></div></main>
 
-<main id="set" class="page" hidden><h1>Réglages</h1><p class="note">Les changements valent pour les prochaines factures. Celles déjà enregistrées gardent leurs prix.</p>
+<main id="set" class="page" hidden><h1>Tarifs et réglages</h1><p class="note">Les changements valent pour les prochaines factures. Celles déjà enregistrées gardent leurs prix.</p>
 <div id="sets"></div><div class="acts"><button class="main" id="saveset">Enregistrer les réglages</button></div></main>
 <div id="toast" role="status" hidden></div>
 
@@ -159,15 +164,16 @@ const dfr=s=>s?s.split('-').reverse().join('/'):'';
 
 // Réglages par défaut : tarifs hors TVA et coordonnées
 const DEF={
- tarifs:{vidange:150,deb:50,debH:50,quart:15,cam:100,debseul:150,insp:150,hydro:250},
+ tarifs:{vidange:150,deb:50,debH:50,quart:15,cam:100,debseul:150,insp:150,hydro:250,citerne:160},
  soc:{nom:'Goedert Frères Entreprises SRL',rue:'Rue des Bruyères 10',ville:'5140 Sombreffe',tva:'BE 0749.624.611',tel:'0476/95.82.64',mail:'',iban:'',bic:'',extra:'',delai:30,
  mention6:'Taux de TVA : en l’absence de contestation par écrit, dans un délai d’un mois à compter de la réception de la facture, le client est présumé reconnaître que (1) les travaux sont effectués à un bâtiment d’habitation dont la première occupation a eu lieu dans une année civile qui précède d’au moins dix ans la date de la première facture relative à ces travaux, (2) qu’après l’exécution de ces travaux, l’habitation est utilisée, soit exclusivement, soit à titre principal, comme logement privé et (3) que ces travaux sont fournis et facturés à un consommateur final. Si au moins une de ces conditions n’est pas remplie, le taux normal de TVA de 21 % sera applicable et le client endossera, par rapport à ces conditions, la responsabilité quant au paiement de la taxe, des intérêts et des amendes dus.'}};
-const LT=[['vidange','Vidange'],['deb','Débouchage avec vidange, 1re heure'],['debH','Débouchage, heure supplémentaire'],['quart','Ouverture difficile, par quart d’heure'],['cam','Inspection caméra avec vidange'],['debseul','Débouchage sans vidange'],['insp','Inspection seule'],['hydro','Inspection + hydrocurage / pompage']];
+const LT=[['vidange','Vidange'],['deb','Débouchage avec vidange, 1re heure'],['debH','Débouchage, heure supplémentaire'],['quart','Ouverture difficile, par quart d’heure'],['cam','Inspection caméra avec vidange'],['debseul','Débouchage sans vidange'],['insp','Inspection seule'],['hydro','Inspection + hydrocurage / pompage'],['citerne','Nettoyage de citerne à eau de pluie']];
 const LS=[['nom','Nom de la société'],['rue','Rue et numéro'],['ville','Code postal et commune'],['tva','Numéro de TVA'],['tel','Téléphone'],['mail','E-mail'],['iban','Compte bancaire (IBAN)'],['bic','BIC'],['delai','Délai de paiement en jours'],['extra','Autres mentions (RPM, conditions de paiement)',1],['mention6','Mention imprimée avec la TVA à 6 %',1]];
 
 let S=structuredClone(DEF),F,all=[],db=null,dl=null,ready=false,dirty=false,busy=false,view='new',setDirty=false;
-const blank=()=>({id:'',numero:'',auto:true,echAuto:true,prAuto:true,date:today(),presta:today(),ech:plus(today(),num(S.soc.delai)),k:'vidange',deb:false,debH:0,ouv:false,ouvQ:1,cam:false,seulH:0,libres:[],tva:21,note:'',c:{type:'part',nom:'',rue:'',ville:'',tva:'',chantier:''}});
-const T=f=>f.tarifs||S.tarifs,SO=f=>f.soc?{...f.soc,iban:f.soc.iban||S.soc.iban,bic:f.soc.bic||S.soc.bic}:S.soc;
+const blank=()=>({id:'',numero:'',auto:true,echAuto:true,prAuto:true,date:today(),presta:today(),ech:plus(today(),num(S.soc.delai)),k:'vidange',deb:false,debH:0,ouv:false,ouvQ:1,cam:false,seulH:0,prix:{},libres:[],tva:21,note:'',c:{type:'part',nom:'',rue:'',ville:'',tva:'',chantier:''}});
+// base = tarifs habituels (ou ceux figés à l'enregistrement) ; prix = changements propres à la facture
+const base=f=>({...S.tarifs,...f.tarifs}),T=f=>({...base(f),...f.prix}),SO=f=>f.soc?{...f.soc,iban:f.soc.iban||S.soc.iban,bic:f.soc.bic||S.soc.bic}:S.soc;
 
 function calc(f){
  const t=T(f),L=[],a=(d,q,p)=>L.push({d,q,p,t:r2(q*p)});
@@ -178,6 +184,7 @@ function calc(f){
  if(f.k==='debseul'){a('Débouchage',1,t.debseul);if(f.seulH)a('Débouchage, heures supplémentaires',f.seulH,t.debH)}
  if(f.k==='insp')a('Inspection caméra',1,t.insp);
  if(f.k==='hydro')a('Inspection caméra et hydrocurage / pompage',1,t.hydro);
+ if(f.k==='citerne')a('Nettoyage de citerne à eau de pluie',1,t.citerne);
  for(const l of f.libres)if(l.d.trim()||num(l.p))a(l.d.trim()||'Divers',num(l.q),num(l.p));
  const ht=r2(L.reduce((s,l)=>s+l.t,0)),tv=r2(ht*f.tva/100);return{L,ht,tv,ttc:r2(ht+tv)}}
 
@@ -206,15 +213,17 @@ function sheet(){
  $('bartot').textContent=eur(d.x.ttc)}
 
 const QT={debH:['Heures supplémentaires',0,q=>q+' h'],ouvQ:['Durée de l’ouverture',1,q=>{const m=q*15;return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60:'')}],seulH:['Heures supplémentaires',0,q=>q+' h']};
-for(const q of document.querySelectorAll('.qty')){const k=q.dataset.q;q.innerHTML=`<span>${QT[k][0]}</span><button id="${k}-m" aria-label="Moins">−</button><output id="${k}-v"></output><button id="${k}-p" aria-label="Plus">+</button>`;
+for(const q of document.querySelectorAll('.qty')){const k=q.dataset.q;q.innerHTML=`<span>${QT[k][0]}</span>${k==='ouvQ'?'':`<span class="px"><input id="p-${k}" data-p="debH" inputmode="decimal" autocomplete="off" aria-label="Prix par heure supplémentaire"> € / h</span>`}<button id="${k}-m" aria-label="Moins">−</button><output id="${k}-v"></output><button id="${k}-p" aria-label="Plus">+</button>`;
  $(k+'-m').onclick=()=>{F[k]=Math.max(QT[k][1],F[k]-1);touch()};$(k+'-p').onclick=()=>{F[k]++;touch()}}
 
+const px=n=>(Number.isInteger(n)?String(n):n.toFixed(2)).replace('.',',');
 function sync(){ // état -> cases et aperçu, sans toucher aux champs texte
  for(const e of document.querySelectorAll('[data-k]'))e.checked=F.k===e.dataset.k;
  for(const e of document.querySelectorAll('[data-o]'))e.checked=F[e.dataset.o];
  $('subs').hidden=F.k!=='vidange';
  for(const q of document.querySelectorAll('.qty')){const i=q.dataset.if,k=q.dataset.q;q.hidden=!(i==='debseul'?F.k===i:F[i]);$(k+'-v').textContent=QT[k][2](F[k]);$(k+'-m').disabled=F[k]<=QT[k][1]}
- for(const b of document.querySelectorAll('[data-t]'))b.textContent=(b.dataset.pre||'')+eur(T(F)[b.dataset.t]).replace(',00','')+(b.dataset.suf||'');
+ for(const e of document.querySelectorAll('[data-p]')){const k=e.dataset.p;if(e!==document.activeElement)e.value=px(T(F)[k]);e.classList.toggle('mod',k in F.prix&&F.prix[k]!==base(F)[k])}
+ $('unprix').hidden=!Object.keys(F.prix).some(k=>F.prix[k]!==base(F)[k]);
  if(!F.id&&F.auto&&!busy){F.numero=nextNum();if(document.activeElement!==$('numero'))$('numero').value=F.numero}
  $('numero').disabled=!!F.id;$('ttl').textContent=F.id?'Facture '+F.numero:'Nouvelle facture';
  $('wrap-tva').hidden=$('peppol').hidden=F.c.type!=='pro';sheet();keep()}
@@ -224,7 +233,13 @@ function libs(){$('libs').innerHTML=F.libres.map((l,i)=>`<div class="lib"><label
 const snap=()=>({F,dirty,view,S:setDirty?readSet():null});
 function keep(){try{localStorage.setItem('goedert-brouillon',JSON.stringify({F,dirty}))}catch{}}
 
-$('picks').onchange=e=>{const d=e.target.dataset;if(d.k)F.k=e.target.checked?d.k:'';if(d.o)F[d.o]=e.target.checked;touch()};
+for(const e of document.querySelectorAll('[data-p]')){const k=e.dataset.p;
+ e.onfocus=()=>e.select();
+ e.oninput=()=>{const v=e.value.replace(/[\s€]/g,'');if(/^\d+([.,]\d{0,2})?$/.test(v))F.prix[k]=num(v);else delete F.prix[k];touch()}; // vide ou illisible : tarif habituel
+ e.onblur=()=>sync();e.onkeydown=x=>{if(x.key==='Enter')e.blur()}}
+$('unprix').onclick=()=>{F.prix={};touch()};
+$('gotar').onclick=()=>{show('set');scrollTo(0,0)};
+$('picks').onchange=e=>{const d=e.target.dataset;if(d.p)return;if(d.k)F.k=e.target.checked?d.k:'';if(d.o)F[d.o]=e.target.checked;touch()};
 for(const k of['type','nom','rue','ville','tva','chantier'])$('c-'+k).oninput=e=>{F.c[k]=e.target.value;touch()};
 for(const k of['numero','tva','date','presta','ech','note'])$(k).oninput=e=>{
  const v=e.target.value;F[k]=k==='tva'?+v:v;
@@ -277,7 +292,7 @@ async function store(){
  const n=F.numero.trim(),id=F.id||'f-'+n.replace(/[^A-Za-z0-9_-]/g,'_'),ref=db.doc('factures/'+id),x=calc(F);
  if(!F.id){const a=await ref.acquire({holder:crypto.randomUUID(),ttlMs:15000});if(!a.acquired)throw{dup:1};const g=await ref.get();if(g.exists&&g.data().numero)throw{dup:1}}
  const old=all.find(f=>f.id===id),o=structuredClone(F);delete o.auto;delete o.echAuto;delete o.prAuto;
- Object.assign(o,{id,numero:n,tarifs:T(F),soc:SO(F),ht:x.ht,mtva:x.tv,ttc:x.ttc,payee:!!old?.payee,cree:old?.cree||Date.now()});
+ Object.assign(o,{id,numero:n,tarifs:base(F),soc:SO(F),ht:x.ht,mtva:x.tv,ttc:x.ttc,payee:!!old?.payee,cree:old?.cree||Date.now()});
  await ref.set(structuredClone(o));return o}
 $('save').onclick=async()=>{
  const m=check();if(m)return toast(m);if(busy)return;if(!db||!ready)return toast('L’enregistrement n’est pas disponible pour l’instant. Vous pouvez faire le PDF sans enregistrer.');
