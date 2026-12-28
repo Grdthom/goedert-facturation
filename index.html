@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Facturation Vidange Goedert</title>
+<meta name="description" content="Facturation Vidange Goedert : cochez les prestations, la facture sort en PDF.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3871c1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Goedert">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171b);--ink:light-dark(#161616,#f1f3f6);--soft:light-dark(#555b66,#b0b7c3);--line:light-dark(#c9ced8,#454c59);--blue:#3871c1;--field:light-dark(#3871c1,#234a82);--link:light-dark(#2a5fab,#8db8f5);--on:light-dark(#e6effb,#1f3352);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(16px,3vw);border-bottom:4px solid var(--blue)}
+header img{height:76px;background:#fff;border-radius:6px;padding:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+nav button{border-color:transparent;padding:8px 14px}
+nav button[aria-current=page]{background:var(--on);color:var(--link)}
+.main{background:var(--blue);border-color:var(--blue);color:#fff}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:0 0 20px}
+h2{font-size:19px;font-weight:800;margin:32px 0 12px}
+#new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.form,.page{padding:28px max(16px,3vw) 48px}
+.page{max-width:1180px;margin:auto}
+.side{background:var(--field);padding:28px max(16px,3vw) 48px}
+.stick{position:sticky;top:20px}
+.pick{display:grid;gap:10px;margin:0;padding:0;border:0}
+.box{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.box:has(input:checked){background:var(--on);border-color:var(--blue)}
+.box b{margin-left:auto;white-space:nowrap;font-weight:600;text-align:right}
+.box input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.box input:checked{background:var(--blue);border-color:var(--blue)}
+.box input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.sub{display:grid;gap:10px;margin-left:clamp(12px,3vw,32px)}
+.qty{display:flex;align-items:center;gap:8px 12px;padding:2px 14px 6px}
+.qty span{flex:1}.qty button{flex:none}
+.qty button{width:48px;padding:0;font-size:22px;line-height:1}
+.qty output{min-width:74px;text-align:center;font-weight:800}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.w{grid-column:1/-1}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
+label.f :is(input,textarea,select){width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+textarea{resize:vertical}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px 44px;gap:8px;margin-bottom:10px;align-items:end}
+.lib button{padding:0;font-size:20px}
+.note{color:var(--soft);font-size:14px;margin:8px 0}
+.warn{border:1.5px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px 14px;font-size:14px;margin:14px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.side .acts button{border-color:#fff;background:#fff;color:#161616}
+.side .acts .main{background:#161616;border-color:#161616;color:#fff}
+.side p{color:#fff}
+.sheet{background:#fff;color:#161616;color-scheme:light;padding:clamp(16px,2.4vw,30px);font-size:13px;line-height:1.45;overflow-wrap:break-word}
+.sheet .top{display:flex;justify-content:space-between;gap:14px}
+.sheet img{width:min(42%,170px);align-self:start}
+.sheet .n{text-align:right}.sheet .n strong{display:block;font-size:24px;font-weight:800;color:#3871c1;line-height:1.2}
+.sheet .who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0;white-space:pre-line}
+.sheet .who b,.sheet .pay b{color:#2a5fab}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{background:#3871c1;color:#fff;text-align:left;padding:7px 8px;font-weight:600}
+.sheet td{padding:8px;border-bottom:1px solid #ccd2dc;vertical-align:top}
+.sheet :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
+.sheet dl{display:grid;grid-template-columns:1fr auto;gap:5px 20px;margin:14px 0 18px auto;width:min(100%,260px)}
+.sheet dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sheet .tt{font-size:17px;font-weight:800;border-top:2px solid #161616;padding-top:6px}
+.sheet .pay{white-space:pre-line}.sheet .men{font-size:13px;color:#4a4f59;margin-top:12px;white-space:pre-line}
+#bar{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}.tools label{flex:1 1 240px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 40px;margin:0 0 22px}.sum strong{display:block;font-size:28px;font-weight:800;line-height:1.2}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 120px 110px auto;gap:6px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row .a{display:flex;flex-wrap:wrap;gap:6px}.row button{padding:6px 12px;font-size:14px}
+.row .m{text-align:right;font-weight:800;white-space:nowrap}.late{color:var(--bad);font-weight:600}
+.empty{background:var(--on);border-radius:12px;padding:32px 24px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#161616;color:#fff;border:1px solid #fff;padding:12px 18px;border-radius:8px;max-width:92vw;z-index:9}
+@media(max-width:860px){
+#new{grid-template-columns:minmax(0,1fr)}.stick{position:static}
+#bar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;gap:14px;background:#161616;color:#fff;padding:8px 16px}
+#bar strong{font-size:20px;display:block;line-height:1.2}#bar button{margin-left:auto;background:#fff;color:#161616}
+.row{grid-template-columns:minmax(0,1fr) auto}.row .a{grid-column:1/-1}}
+@media(max-width:520px){.box b[data-t=quart]{white-space:normal;max-width:7.5em}.qty{padding-inline:4px;gap:6px}.qty span{font-size:15px}.qty output{min-width:64px}nav button{font-size:15px;white-space:nowrap}header img{height:60px}nav{margin:0;width:100%}nav button{padding:8px 10px;flex:1}.lib{grid-template-columns:minmax(0,1fr) 90px 44px}.lib label:first-child{grid-column:1/-1}.sheet .who{grid-template-columns:1fr}}
+</style></head><body>
+<header><img src="logo.png" alt="Vidange Goedert, Sombreffe, 0476/95.82.64" width="100" height="76" style="width:auto">
+<nav aria-label="Pages"><button id="t-new" data-v="new">Facture</button><button id="t-list" data-v="list">Mes factures</button><button id="t-set" data-v="set">Réglages</button></nav></header>
+
+<main id="new">
+<section class="form">
+<h1 id="ttl">Nouvelle facture</h1>
+<fieldset class="pick" id="picks" aria-label="Prestation">
+<label class="box"><input type="checkbox" id="k-vidange" data-k="vidange">Vidange<b data-t="vidange"></b></label>
+<div class="sub" id="subs">
+<label class="box"><input type="checkbox" id="o-deb" data-o="deb">Débouchage<b data-t="deb" data-pre="+ "></b></label>
+<div class="qty" data-q="debH" data-if="deb"></div>
+<label class="box"><input type="checkbox" id="o-ouv" data-o="ouv">Ouverture difficile<b data-t="quart" data-pre="+ " data-suf=" / quart d’heure"></b></label>
+<div class="qty" data-q="ouvQ" data-if="ouv"></div>
+<label class="box"><input type="checkbox" id="o-cam" data-o="cam">Inspection caméra<b data-t="cam" data-pre="+ "></b></label>
+</div>
+<label class="box"><input type="checkbox" id="k-debseul" data-k="debseul">Débouchage sans vidange<b data-t="debseul"></b></label>
+<div class="qty" data-q="seulH" data-if="debseul"></div>
+<label class="box"><input type="checkbox" id="k-insp" data-k="insp">Inspection seule<b data-t="insp"></b></label>
+<label class="box"><input type="checkbox" id="k-hydro" data-k="hydro">Inspection + hydrocurage / pompage<b data-t="hydro"></b></label>
+</fieldset>
+<p class="note">Prix hors TVA. Une seule des quatre prestations principales à la fois.</p>
+<h2>Autre ligne</h2><div id="libs"></div><button id="addlib">Ajouter une ligne</button>
+<h2>Client</h2>
+<div class="g">
+<label class="f">Type de client<select id="c-type"><option value="part">Particulier</option><option value="pro">Entreprise assujettie à la TVA</option></select></label>
+<label class="f">Nom ou société<input id="c-nom" autocomplete="off"></label>
+<label class="f w">Rue et numéro<input id="c-rue" autocomplete="off"></label>
+<label class="f">Code postal et commune<input id="c-ville" autocomplete="off"></label>
+<label class="f" id="wrap-tva">Numéro de TVA du client<input id="c-tva" autocomplete="off" placeholder="BE…"></label>
+<label class="f w">Adresse du chantier, si différente<input id="c-chantier" autocomplete="off"></label>
+</div>
+<p class="warn" id="peppol" hidden>Entre entreprises belges assujetties, la facture officielle doit partir en format électronique structuré (Peppol) depuis le 1er janvier 2026. Ce PDF ne suffit pas : encodez aussi la facture dans votre logiciel Peppol.</p>
+<h2>Facture</h2>
+<div class="g">
+<label class="f">Numéro<input id="numero" autocomplete="off"></label>
+<label class="f">Taux de TVA<select id="tva"><option value="21">21 %</option><option value="6">6 % (logement privé de plus de 10 ans)</option></select></label>
+<label class="f">Date de la facture<input type="date" id="date"></label>
+<label class="f">Date de l’intervention<input type="date" id="presta"></label>
+<label class="f">À payer avant le<input type="date" id="ech"></label>
+<label class="f w">Remarque sur la facture<textarea id="note" rows="2"></textarea></label>
+</div>
+</section>
+<section class="side" id="side"><div class="stick">
+<div class="sheet" id="sheet" aria-live="off"></div>
+<div class="acts"><button class="main" id="save">Enregistrer et télécharger le PDF</button><button id="pdf">PDF sans enregistrer</button><button id="reset">Nouvelle facture</button></div>
+<p class="note" id="dbnote" style="color:#fff"></p>
+</div></section>
+<div id="bar"><div>Total à payer<strong id="bartot"></strong></div><button id="see">Voir la facture</button></div>
+</main>
+
+<main id="list" class="page" hidden><h1>Mes factures</h1><p class="sum" id="sum"></p>
+<div class="tools"><label class="f">Rechercher<input id="q" type="search" placeholder="Nom, numéro, commune"></label><button id="csv">Exporter en CSV</button></div><div id="rows"></div></main>
+
+<main id="set" class="page" hidden><h1>Réglages</h1><p class="note">Les changements valent pour les prochaines factures. Celles déjà enregistrées gardent leurs prix.</p>
+<div id="sets"></div><div class="acts"><button class="main" id="saveset">Enregistrer les réglages</button></div></main>
+<div id="toast" role="status" hidden></div>
+
+<script src="local.js"></script>
+<script src="jspdf-4.2.1.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0};
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const eur=n=>(n<0?'-':'')+Math.abs(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,' ')+' €';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()),plus=(s,n)=>{const[a,b,c]=s.split('-').map(Number);return iso(new Date(a,b-1,c+n))};
+const dfr=s=>s?s.split('-').reverse().join('/'):'';
+
+// Réglages par défaut : tarifs hors TVA et coordonnées
+const DEF={
+ tarifs:{vidange:150,deb:50,debH:50,quart:15,cam:100,debseul:150,insp:150,hydro:250},
+ soc:{nom:'Goedert Frères Entreprises SRL',rue:'Rue des Bruyères 10',ville:'5140 Sombreffe',tva:'BE 0749.624.611',tel:'0476/95.82.64',mail:'',iban:'',bic:'',extra:'',delai:30,
+ mention6:'Taux de TVA : en l’absence de contestation par écrit, dans un délai d’un mois à compter de la réception de la facture, le client est présumé reconnaître que (1) les travaux sont effectués à un bâtiment d’habitation dont la première occupation a eu lieu dans une année civile qui précède d’au moins dix ans la date de la première facture relative à ces travaux, (2) qu’après l’exécution de ces travaux, l’habitation est utilisée, soit exclusivement, soit à titre principal, comme logement privé et (3) que ces travaux sont fournis et facturés à un consommateur final. Si au moins une de ces conditions n’est pas remplie, le taux normal de TVA de 21 % sera applicable et le client endossera, par rapport à ces conditions, la responsabilité quant au paiement de la taxe, des intérêts et des amendes dus.'}};
+const LT=[['vidange','Vidange'],['deb','Débouchage avec vidange, 1re heure'],['debH','Débouchage, heure supplémentaire'],['quart','Ouverture difficile, par quart d’heure'],['cam','Inspection caméra avec vidange'],['debseul','Débouchage sans vidange'],['insp','Inspection seule'],['hydro','Inspection + hydrocurage / pompage']];
+const LS=[['nom','Nom de la société'],['rue','Rue et numéro'],['ville','Code postal et commune'],['tva','Numéro de TVA'],['tel','Téléphone'],['mail','E-mail'],['iban','Compte bancaire (IBAN)'],['bic','BIC'],['delai','Délai de paiement en jours'],['extra','Autres mentions (RPM, conditions de paiement)',1],['mention6','Mention imprimée avec la TVA à 6 %',1]];
+
+let S=structuredClone(DEF),F,all=[],db=null,dl=null,ready=false,dirty=false,busy=false,view='new',setDirty=false;
+const blank=()=>({id:'',numero:'',auto:true,echAuto:true,prAuto:true,date:today(),presta:today(),ech:plus(today(),num(S.soc.delai)),k:'vidange',deb:false,debH:0,ouv:false,ouvQ:1,cam:false,seulH:0,libres:[],tva:21,note:'',c:{type:'part',nom:'',rue:'',ville:'',tva:'',chantier:''}});
+const T=f=>f.tarifs||S.tarifs,SO=f=>f.soc?{...f.soc,iban:f.soc.iban||S.soc.iban,bic:f.soc.bic||S.soc.bic}:S.soc;
+
+function calc(f){
+ const t=T(f),L=[],a=(d,q,p)=>L.push({d,q,p,t:r2(q*p)});
+ if(f.k==='vidange'){a('Vidange',1,t.vidange);
+  if(f.deb){a('Débouchage (1re heure)',1,t.deb);if(f.debH)a('Débouchage, heures supplémentaires',f.debH,t.debH)}
+  if(f.ouv)a('Ouverture difficile (par quart d’heure)',f.ouvQ,t.quart);
+  if(f.cam)a('Inspection caméra',1,t.cam)}
+ if(f.k==='debseul'){a('Débouchage',1,t.debseul);if(f.seulH)a('Débouchage, heures supplémentaires',f.seulH,t.debH)}
+ if(f.k==='insp')a('Inspection caméra',1,t.insp);
+ if(f.k==='hydro')a('Inspection caméra et hydrocurage / pompage',1,t.hydro);
+ for(const l of f.libres)if(l.d.trim()||num(l.p))a(l.d.trim()||'Divers',num(l.q),num(l.p));
+ const ht=r2(L.reduce((s,l)=>s+l.t,0)),tv=r2(ht*f.tva/100);return{L,ht,tv,ttc:r2(ht+tv)}}
+
+function nextNum(){
+ const y=String(new Date().getFullYear()),used=new Set(all.map(f=>f.numero));
+ const last=[...all].sort((a,b)=>(b.cree||0)-(a.cree||0))[0];let pre=y+'-',n=1,w=3;
+ const m=last&&/^(.*?)(\d+)$/.exec(last.numero);
+ if(m){const yy=/^(20\d\d)(\D.*)$/.exec(m[1]);if(yy&&yy[1]!==y)pre=y+yy[2],w=m[2].length;else pre=m[1],n=+m[2]+1,w=m[2].length}
+ while(used.has(pre+String(n).padStart(w,'0')))n++;return pre+String(n).padStart(w,'0')}
+
+function doc(f){ // textes communs à l'aperçu et au PDF
+ const s=SO(f),c=f.c,x=calc(f);
+ return{x,s,c,em:[s.nom,s.rue,s.ville,s.tva&&'TVA '+s.tva,s.tel&&'Tél. '+s.tel,s.mail].filter(Boolean),
+ cl:[c.nom||'Nom du client',c.rue,c.ville,c.type==='pro'&&c.tva&&'TVA '+c.tva,c.chantier&&'Chantier : '+c.chantier].filter(Boolean),
+ dt:['Date : '+dfr(f.date),'Intervention : '+dfr(f.presta),'À payer avant le '+dfr(f.ech)],
+ pay:[s.iban?'Compte '+s.iban+(s.bic?' (BIC '+s.bic+')':''):'','Communication : facture '+f.numero].filter(Boolean),
+ men:[f.note,+f.tva===6&&s.mention6,s.extra].filter(Boolean)}}
+
+function sheet(){
+ const d=doc(F),e=a=>a.map(esc).join('\n');
+ $('sheet').innerHTML=`<div class="top"><img src="logo.png" alt=""><div class="n"><strong>Facture</strong><b>${esc(F.numero)}</b><br>${d.dt.map(esc).join('<br>')}</div></div>
+<div class="who"><div><b>Émetteur</b>\n${e(d.em)}</div><div><b>Client</b>\n${e(d.cl)}</div></div>
+<table><thead><tr><th>Prestation</th><th>Qté</th><th>Prix</th><th>Total</th></tr></thead><tbody>${d.x.L.map(l=>`<tr><td>${esc(l.d)}</td><td>${String(l.q).replace('.',',')}</td><td>${eur(l.p)}</td><td>${eur(l.t)}</td></tr>`).join('')||'<tr><td colspan="4">Cochez une prestation.</td></tr>'}</tbody></table>
+<dl><dt>Total hors TVA</dt><dd>${eur(d.x.ht)}</dd><dt>TVA ${+F.tva} %</dt><dd>${eur(d.x.tv)}</dd><dt class="tt">À payer</dt><dd class="tt">${eur(d.x.ttc)}</dd></dl>
+<div class="pay"><b>Paiement</b>\n${d.s.iban?'':'<span style="color:#b3261e">Compte bancaire à compléter dans les Réglages</span>\n'}${e(d.pay)}</div>${d.men.map(m=>`<div class="men">${esc(m)}</div>`).join('')}`;
+ $('bartot').textContent=eur(d.x.ttc)}
+
+const QT={debH:['Heures supplémentaires',0,q=>q+' h'],ouvQ:['Durée de l’ouverture',1,q=>{const m=q*15;return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60:'')}],seulH:['Heures supplémentaires',0,q=>q+' h']};
+for(const q of document.querySelectorAll('.qty')){const k=q.dataset.q;q.innerHTML=`<span>${QT[k][0]}</span><button id="${k}-m" aria-label="Moins">−</button><output id="${k}-v"></output><button id="${k}-p" aria-label="Plus">+</button>`;
+ $(k+'-m').onclick=()=>{F[k]=Math.max(QT[k][1],F[k]-1);touch()};$(k+'-p').onclick=()=>{F[k]++;touch()}}
+
+function sync(){ // état -> cases et aperçu, sans toucher aux champs texte
+ for(const e of document.querySelectorAll('[data-k]'))e.checked=F.k===e.dataset.k;
+ for(const e of document.querySelectorAll('[data-o]'))e.checked=F[e.dataset.o];
+ $('subs').hidden=F.k!=='vidange';
+ for(const q of document.querySelectorAll('.qty')){const i=q.dataset.if,k=q.dataset.q;q.hidden=!(i==='debseul'?F.k===i:F[i]);$(k+'-v').textContent=QT[k][2](F[k]);$(k+'-m').disabled=F[k]<=QT[k][1]}
+ for(const b of document.querySelectorAll('[data-t]'))b.textContent=(b.dataset.pre||'')+eur(T(F)[b.dataset.t]).replace(',00','')+(b.dataset.suf||'');
+ if(!F.id&&F.auto&&!busy){F.numero=nextNum();if(document.activeElement!==$('numero'))$('numero').value=F.numero}
+ $('numero').disabled=!!F.id;$('ttl').textContent=F.id?'Facture '+F.numero:'Nouvelle facture';
+ $('wrap-tva').hidden=$('peppol').hidden=F.c.type!=='pro';sheet();keep()}
+function fill(){for(const k of['type','nom','rue','ville','tva','chantier'])$('c-'+k).value=F.c[k]||'';for(const k of['numero','tva','date','presta','ech','note'])$(k).value=F[k];libs();sync()}
+function touch(){dirty=true;sync()}
+function libs(){$('libs').innerHTML=F.libres.map((l,i)=>`<div class="lib"><label class="f">Description<input id="l${i}d" data-i="${i}" data-f="d" value="${esc(l.d)}"></label><label class="f">Quantité<input id="l${i}q" inputmode="decimal" data-i="${i}" data-f="q" value="${esc(l.q)}"></label><label class="f">Prix HTVA<input id="l${i}p" inputmode="decimal" data-i="${i}" data-f="p" value="${esc(l.p)}"></label><button data-del="${i}" aria-label="Supprimer la ligne">×</button></div>`).join('')}
+const snap=()=>({F,dirty,view,S:setDirty?readSet():null});
+function keep(){try{localStorage.setItem('goedert-brouillon',JSON.stringify({F,dirty}))}catch{}}
+
+$('picks').onchange=e=>{const d=e.target.dataset;if(d.k)F.k=e.target.checked?d.k:'';if(d.o)F[d.o]=e.target.checked;touch()};
+for(const k of['type','nom','rue','ville','tva','chantier'])$('c-'+k).oninput=e=>{F.c[k]=e.target.value;touch()};
+for(const k of['numero','tva','date','presta','ech','note'])$(k).oninput=e=>{
+ const v=e.target.value;F[k]=k==='tva'?+v:v;
+ if(k==='numero')F.auto=!v.trim();if(k==='ech')F.echAuto=false;if(k==='presta')F.prAuto=false;
+ if(k==='date'&&v){if(F.echAuto)$('ech').value=F.ech=plus(v,num(SO(F).delai));if(F.prAuto)$('presta').value=F.presta=v}touch()};
+$('addlib').onclick=()=>{F.libres.push({d:'',q:'1',p:''});libs();touch();$('l'+(F.libres.length-1)+'d').focus()};
+$('libs').oninput=e=>{const d=e.target.dataset;F.libres[d.i][d.f]=e.target.value;touch()};
+$('libs').onclick=e=>{const i=e.target.dataset.del;if(i!=null){F.libres.splice(+i,1);libs();touch()}};
+$('see').onclick=()=>$('side').scrollIntoView();
+
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)};
+// Confirmation en deux clics, sans fenêtre du navigateur
+function sure(b,txt,go){if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.old;return go()}b.dataset.ok=1;b.dataset.old=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.old}},4000)}
+function show(v){view=v;for(const i of['new','list','set'])$(i).hidden=i!==v;for(const b of document.querySelectorAll('nav button'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(v==='list')list()}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.v){show(e.target.dataset.v);scrollTo(0,0)}};
+const fresh=()=>{F=blank();dirty=false;fill();scrollTo(0,0)};
+$('reset').onclick=e=>dirty?sure(e.target,'Effacer la saisie ?',fresh):fresh();
+
+// PDF : Helvetica intégrée, donc caractères d'Europe occidentale
+const lat=s=>[...String(s)].map(c=>/[\u0020-\u007e\u00a0-\u00ff€’‘“”–—œŒ…šŠžŽŸ\n]/.test(c)?c:({ł:'l',Ł:'L',ı:'i',đ:'d',Đ:'D','\u202f':' '})[c]??(c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/^[\u0020-\u007e]+$/)?.[0]||'?')).join('');
+let logo;const getLogo=()=>logo??=fetch('logo.png').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b)).catch(()=>{logo=null;return null});
+async function makePdf(f){
+ const img=await getLogo(),p=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),d=doc(f),R=192,X=18;
+ p.setProperties({title:'Facture '+f.numero});
+ const st=(z,b,c='#161616')=>{p.setFont('helvetica',b?'bold':'normal');p.setFontSize(z);p.setTextColor(c)};
+ const tx=(s,x,y,a)=>p.text(lat(s),x,y,a?{align:a}:undefined);
+ const para=(arr,x,y,w,z,b,c)=>{st(z,b,c);const h=z*.46;for(const s of arr)for(const l of p.splitTextToSize(lat(s),w)){if(y>280){p.addPage();y=20;st(z,b,c)}p.text(l,x,y);y+=h}return y};
+ if(img)p.addImage(img,'PNG',X,12,56,42.4);
+ st(26,1,'#3871c1');tx('Facture',R,24,'right');st(13,1);tx(f.numero,R,32,'right');st(10);d.dt.forEach((s,i)=>tx(s,R,40+i*5,'right'));
+ let y=66;st(10,1,'#2a5fab');tx('Émetteur',X,y);tx('Client',110,y);
+ const ya=para(d.em,X,y+6,82,10),yb=para(d.cl,110,y+6,82,10);y=Math.max(ya,yb)+8;
+ const head=()=>{p.setFillColor('#3871c1');p.rect(X,y,R-X,8,'F');st(10,1,'#ffffff');tx('Prestation',X+3,y+5.4);tx('Qté',128,y+5.4,'right');tx('Prix HTVA',160,y+5.4,'right');tx('Total HTVA',R-3,y+5.4,'right');y+=8};head();
+ for(const l of d.x.L){st(10);const w=p.splitTextToSize(lat(l.d),92),h=w.length*4.8+4.4;if(y+h>272){p.addPage();y=20;head();st(10)}
+  p.text(w,X+3,y+5.6);tx(String(l.q).replace('.',','),128,y+5.6,'right');tx(eur(l.p),160,y+5.6,'right');tx(eur(l.t),R-3,y+5.6,'right');y+=h;p.setDrawColor('#ccd2dc');p.line(X,y,R,y)}
+ if(y>235){p.addPage();y=20}
+ y+=9;st(10);tx('Total hors TVA',130,y);tx(eur(d.x.ht),R-3,y,'right');y+=6;tx('TVA '+f.tva+' %',130,y);tx(eur(d.x.tv),R-3,y,'right');y+=4;p.setDrawColor('#161616');p.setLineWidth(.5);p.line(130,y,R,y);y+=7;st(14,1);tx('À payer',130,y);tx(eur(d.x.ttc),R-3,y,'right');
+ y+=12;st(10,1,'#2a5fab');tx('Paiement',X,y);y=para(d.pay,X,y+6,R-X,10)+4;
+ for(const m of d.men)y=para([m],X,y,R-X,m===f.note?10:8,0,m===f.note?'#161616':'#4a4f59')+3;
+ return p.output('blob')}
+const fname=f=>('Facture '+f.numero+(f.c.nom?' '+f.c.nom:'')).replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
+async function give(filename,data){
+ if(!dl){toast('Le téléchargement n’est pas disponible ici. Ouvrez l’application sur claude.ai, connecté à votre compte.');return false}
+ try{await dl.save({filename,data});return true}catch(e){toast(e?.code==='declined'?'Téléchargement annulé.':e?.code==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur.':'Le téléchargement a échoué. Réessayez.');return false}}
+async function pdfOf(f){try{return await give(fname(f),await makePdf(f))}catch(e){console.error(e);toast('Le PDF n’a pas pu être créé.');return false}}
+
+function check(){
+ const x=calc(F);if(!x.L.length)return'Cochez une prestation ou ajoutez une ligne.';if(!F.c.nom.trim())return'Indiquez le nom du client.';if(!F.c.rue.trim()||!F.c.ville.trim())return'Indiquez l’adresse du client.';
+ if(!F.numero.trim())return'Indiquez un numéro de facture.';if(!F.date||!F.presta||!F.ech)return'Complétez les trois dates.';return''}
+async function store(){
+ const n=F.numero.trim(),id=F.id||'f-'+n.replace(/[^A-Za-z0-9_-]/g,'_'),ref=db.doc('factures/'+id),x=calc(F);
+ if(!F.id){const a=await ref.acquire({holder:crypto.randomUUID(),ttlMs:15000});if(!a.acquired)throw{dup:1};const g=await ref.get();if(g.exists&&g.data().numero)throw{dup:1}}
+ const old=all.find(f=>f.id===id),o=structuredClone(F);delete o.auto;delete o.echAuto;delete o.prAuto;
+ Object.assign(o,{id,numero:n,tarifs:T(F),soc:SO(F),ht:x.ht,mtva:x.tv,ttc:x.ttc,payee:!!old?.payee,cree:old?.cree||Date.now()});
+ await ref.set(structuredClone(o));return o}
+$('save').onclick=async()=>{
+ const m=check();if(m)return toast(m);if(busy)return;if(!db||!ready)return toast('L’enregistrement n’est pas disponible pour l’instant. Vous pouvez faire le PDF sans enregistrer.');
+ busy=true;$('save').disabled=true;
+ try{const was=JSON.stringify(F),o=await store();if(JSON.stringify(F)===was){F=structuredClone(o);dirty=false;if(!all.some(f=>f.id===o.id))all.push(o);fill()}if(await pdfOf(o))toast('Facture '+o.numero+' enregistrée.');else toast('Facture '+o.numero+' enregistrée, mais le PDF n’a pas été téléchargé. Vous le retrouvez dans Mes factures.')}
+ catch(e){console.error(e);toast(e?.dup?'Le numéro '+F.numero+' est déjà utilisé. Choisissez-en un autre.':'La facture n’a pas été enregistrée. Réessayez.')}
+ busy=false;$('save').disabled=false};
+$('pdf').onclick=()=>pdfOf(F);
+
+function list(){
+ const q=$('q').value.toLowerCase(),due=all.filter(f=>!f.payee),t=today();
+ $('sum').innerHTML=all.length?`<span>Reste à encaisser<strong>${eur(r2(due.reduce((s,f)=>s+f.ttc,0)))}</strong></span><span>Factures impayées<strong>${due.length}</strong></span>`:'';
+ const v=all.filter(f=>[f.numero,f.c.nom,f.c.ville].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.cree-a.cree),last=[...all].sort((a,b)=>b.cree-a.cree)[0];
+ $('rows').innerHTML=v.slice(0,200).map(f=>`<div class="row"><b>${esc(f.numero)}</b><span>${esc(f.c.nom)}<br><small>${esc(f.c.ville)}, ${dfr(f.date)}</small></span><span class="m">${eur(f.ttc)}</span><span class="${!f.payee&&f.ech<t?'late':''}">${f.payee?'Payée':f.ech<t?'En retard':'À payer'}</span><span class="a" data-id="${esc(f.id)}"><button data-a="open">Ouvrir</button><button data-a="pdf">PDF</button><button data-a="pay">${f.payee?'Marquer impayée':'Marquer payée'}</button>${f===last?'<button data-a="del">Supprimer</button>':''}</span></div>`).join('')+(v.length>200?'<p class="note">200 factures affichées. Utilisez la recherche pour trouver les autres.</p>':'')||`<div class="empty">${all.length?'Aucune facture ne correspond.':ready?'Aucune facture enregistrée. La première apparaîtra ici.':'Les factures ne sont pas encore chargées.'}</div>`}
+$('q').oninput=list;
+$('rows').onclick=async e=>{
+ const b=e.target,a=b.dataset.a,f=a&&all.find(f=>f.id===b.parentNode.dataset.id);if(!f)return;
+ if(a==='pdf')return pdfOf(f);
+ if(a==='open'){const go=()=>{F={...blank(),...structuredClone(f),auto:false,echAuto:false,prAuto:false};dirty=false;fill();show('new');scrollTo(0,0)};return dirty?sure(b,'Abandonner la saisie en cours ?',go):go()}
+ const run=async p=>{b.disabled=true;try{await p()}catch(x){console.error(x);toast('Le changement n’a pas été enregistré.');b.disabled=false}};
+ if(a==='pay')run(()=>db.doc('factures/'+f.id).update({payee:!f.payee}));
+ if(a==='del')sure(b,'Supprimer pour de bon ?',()=>run(async()=>{await db.doc('factures/'+f.id).delete();if(F.id===f.id)fresh()}))};
+$('csv').onclick=()=>{if(!all.length)return toast('Aucune facture à exporter.');const c=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},m=n=>'"'+n.toFixed(2).replace('.',',')+'"';
+ give('Factures '+today()+'.csv','\ufeff'+['Numéro;Date;Client;Commune;TVA client;Hors TVA;Taux TVA;TVA;Total;Échéance;Payée',...[...all].sort((a,b)=>a.cree-b.cree).map(f=>[c(f.numero),c(dfr(f.date)),c(f.c.nom),c(f.c.ville),c(f.c.tva),m(f.ht),+f.tva,m(f.mtva),m(f.ttc),c(dfr(f.ech)),f.payee?'oui':'non'].join(';'))].join('\r\n'))};
+
+$('sets').innerHTML='<h2>Tarifs hors TVA, en euros</h2><div class="g">'+LT.map(([k,l])=>`<label class="f">${l}<input id="t_${k}" inputmode="decimal"></label>`).join('')+'</div><h2>Votre société</h2><div class="g">'+LS.map(([k,l,w])=>w?`<label class="f w">${l}<textarea id="s_${k}" rows="${k==='mention6'?7:2}"></textarea></label>`:`<label class="f">${l}<input id="s_${k}" autocomplete="off"></label>`).join('')+'</div>';
+function fillSet(s=S){for(const[k]of LT)$('t_'+k).value=String(s.tarifs[k]).replace('.',',');for(const[k]of LS)$('s_'+k).value=s.soc[k]}
+function readSet(){return{tarifs:Object.fromEntries(LT.map(([k])=>[k,$('t_'+k).value])),soc:Object.fromEntries(LS.map(([k])=>[k,$('s_'+k).value.trim()]))}}
+$('sets').oninput=()=>setDirty=true;
+$('saveset').onclick=async()=>{const s=readSet();for(const[k,l]of LT){if(!/^\d+([.,]\d{1,2})?$/.test(s.tarifs[k].trim()))return toast('Prix à corriger : '+l+'.');s.tarifs[k]=num(s.tarifs[k])}s.soc.delai=Math.max(0,Math.round(num(s.soc.delai)));
+ if(!db||!ready)return toast('L’enregistrement n’est pas disponible pour l’instant.');
+ try{await db.doc('reglages/societe').set(structuredClone(s));setDirty=false;apply(s);toast('Réglages enregistrés.')}catch(e){console.error(e);toast('Les réglages n’ont pas été enregistrés. Réessayez.')}};
+function apply(s){S={tarifs:{...DEF.tarifs,...s.tarifs},soc:{...DEF.soc,...s.soc}};if(!setDirty)fillSet();if(!F.id&&F.echAuto&&F.date)$('ech').value=F.ech=plus(F.date,num(S.soc.delai));sync()}
+
+async function connect(){
+ const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null),say=m=>$('dbnote').textContent=m;
+ use('downloads').then(x=>dl=x);say('Connexion à vos factures…');
+ const slow=setTimeout(()=>say('Vos factures ne répondent pas encore. Le PDF sans enregistrer fonctionne.'),10000);
+ db=await use('db');if(!db){clearTimeout(slow);return say('Enregistrement indisponible ici. Le numéro proposé ne tient pas compte des factures précédentes.')}
+ const err=e=>{console.error(e);clearTimeout(slow);ready=false;say('La connexion aux factures est perdue. Rechargez la page pour enregistrer.')};
+ let a=false,b=false;const ok=()=>{if(a&&b&&!ready){ready=true;clearTimeout(slow);say(window.claude.note||'');if(view==='list')list()}};
+ db.doc('reglages/societe').onSnapshot(s=>{if(!s.metadata.fromCache)a=true;if(s.exists)apply(structuredClone(s.data()));ok()},err);
+ db.collection('factures').onSnapshot(s=>{all=s.docs.map(d=>({...structuredClone(d.data()),id:d.id})).filter(f=>f.numero&&f.c);if(!s.metadata.fromCache)b=true;ok();sync();if(view==='list')list()},err)}
+function start(d){
+ let o=d?.F?d:null;if(!o)try{const x=JSON.parse(localStorage.getItem('goedert-brouillon'));if(x?.dirty&&x.F?.c)o=x}catch{}
+ F={...blank(),...(o?.F||{})};dirty=!!o?.dirty;fillSet();if(d?.S){fillSet(d.S);setDirty=true}fill();show(d?.view||'new');connect()}
+const h=window.claude?.hot;h?.snapshot?.(snap);
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script></body></html>
